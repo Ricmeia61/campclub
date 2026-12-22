@@ -1,4 +1,5 @@
-# Campclub v0.0.3
+# Campclub v0.0.5
+
 
 ## Instalar (XAMPP)
 1. XAMPP Control Panel: Start em **Apache** e **MySQL**.
