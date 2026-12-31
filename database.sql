@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 -- Campclub v0.0.3 - cria um banco NOVO (campclub003). Os bancos antigos não são tocados.
 CREATE DATABASE IF NOT EXISTS campclub003 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campclub003;
+=======
+-- Campclub v0.0.8 - cria um banco NOVO (campclub007). Os bancos antigos não são tocados.
+CREATE DATABASE IF NOT EXISTS campclub007 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE campclub007;
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 
 CREATE TABLE IF NOT EXISTS usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -17,6 +23,12 @@ CREATE TABLE IF NOT EXISTS usuarios (
   trocar_senha TINYINT(1) NOT NULL DEFAULT 0,
   tentativas INT NOT NULL DEFAULT 0,
   bloqueado_ate DATETIME NULL,
+<<<<<<< HEAD
+=======
+  totp_segredo VARCHAR(32) NULL,
+  totp_codigos TEXT NULL,
+  totp_ultimo BIGINT NOT NULL DEFAULT 0,
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -63,6 +75,10 @@ CREATE TABLE IF NOT EXISTS anuncios (
   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+<<<<<<< HEAD
 -- Login ADM: usuário ADM0, senha inicial ADM (o sistema OBRIGA a trocar no primeiro acesso)
 INSERT IGNORE INTO usuarios (nome,email,telefone,senha_hash,perfil,status,trocar_senha)
 VALUES ('Administrador','ADM0','00000000000','$2b$10$nU9VwCafcrZcJYGk4qUSE.H3.GVAiBpXPhLjjCIrr5h2z5iTNcFdK','adm','aceito',1);
+=======
+-- Administrador: criado por criar_admin.php (sem senha padrão)
+>>>>>>> 530b0f4 (Atualização completa do CampClub)

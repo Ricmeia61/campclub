@@ -60,13 +60,21 @@ if ($erro) echo '<div class="erro">' . h($erro) . '</div>';
 <form method="post">
   <?= csrf_campo() ?><input type="hidden" name="acao" value="senha">
   <label>Senha atual</label>
+<<<<<<< HEAD
   <div class="senha"><input type="password" name="atual" id="atual" required autocomplete="current-password"><button type="button" class="sec" id="olho" title="Mostrar (só abre se a senha estiver correta)">&#128065;</button></div>
+=======
+  <div class="senha"><input type="password" name="atual" id="atual" required autocomplete="current-password"><button type="button" class="sec" id="olho" title="Mostrar (só abre se a senha estiver correta)"></button></div>
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
   <small id="olhoMsg"></small>
   <label>Nova senha (mín. 6, com 1 caractere especial)</label><input type="password" name="nova" required autocomplete="new-password">
   <label>Repita a nova senha</label><input type="password" name="nova2" required autocomplete="new-password">
   <button>Trocar senha</button>
 </form>
+<<<<<<< HEAD
 <script>
+=======
+<script nonce="<?= NONCE ?>">
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 (function(){var i=document.getElementById('atual'),b=document.getElementById('olho'),m=document.getElementById('olhoMsg');
 b.addEventListener('click',function(){
   if(i.type==='text'){i.type='password';m.textContent='';return;}

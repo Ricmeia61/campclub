@@ -48,7 +48,11 @@ function tabela_usuarios($pdo, $rows, $editavel) {
     if ($editavel) adm_js();
 }
 function adm_js() {
+<<<<<<< HEAD
     echo '<script>(function(){var CSRF=' . json_encode(csrf_token()) . ';var tt;
+=======
+    echo '<script nonce="' . NONCE . '">(function(){var CSRF=' . json_encode(csrf_token()) . ';var tt;
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},3500);}
 function enviar(d,cb){var fd=new FormData();for(var k in d){if(Array.isArray(d[k])){d[k].forEach(function(v){fd.append(k+"[]",v)});}else fd.append(k,d[k]);}fd.append("csrf",CSRF);
 fetch("adm_acao.php",{method:"POST",body:fd,credentials:"same-origin",headers:{"X-Requested-With":"fetch"}}).then(function(r){return r.json()}).then(cb).catch(function(){cb({ok:false,msg:"Falha de conexão."})});}

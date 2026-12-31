@@ -35,8 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 if (!in_array($v['tipo'], ['morador', 'comerciante'], true)) {
     cabecalho('Criar cadastro', null, true);
+<<<<<<< HEAD
     echo '<div class="grid escolha"><a href="cadastro.php?tipo=morador"><span aria-hidden="true">&#127968;</span><h2>Sou morador</h2><p>Quero me cadastrar como morador do Camping Clube.</p><b class="btn-primary">Continuar como morador</b></a>'
        . '<a href="cadastro.php?tipo=comerciante"><span aria-hidden="true">&#127978;</span><h2>Sou comerciante</h2><p>Quero cadastrar meu comércio na comunidade.</p><b class="btn-primary">Continuar como comerciante</b></a></div>';
+=======
+    echo '<div class="grid escolha"><a href="cadastro.php?tipo=morador"><span aria-hidden="true"></span><h2>Sou morador</h2><p>Quero me cadastrar como morador do Camping Clube.</p><b class="btn-primary">Continuar como morador</b></a>'
+       . '<a href="cadastro.php?tipo=comerciante"><span aria-hidden="true"></span><h2>Sou comerciante</h2><p>Quero cadastrar meu comércio na comunidade.</p><b class="btn-primary">Continuar como comerciante</b></a></div>';
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
     rodape(); exit;
 }
 cabecalho($v['tipo'] === 'morador' ? 'Cadastro de morador' : 'Cadastro de comerciante');
@@ -57,7 +62,11 @@ if ($erro) echo '<div class="erro">' . h($erro) . '</div>';
 </form>
 <div class="links"><a href="cadastro.php">Trocar modalidade</a></div>
 <div class="links">Já tem conta? <a href="login.php">Entrar</a></div>
+<<<<<<< HEAD
 <script>
+=======
+<script nonce="<?= NONCE ?>">
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 document.getElementById('telefone').addEventListener('input', e => {
   let v = e.target.value.replace(/\D/g, '').slice(0, 11);
   if (v.length > 6) v = v.replace(/^(\d{2})(\d{4,5})(\d{0,4}).*/, '($1) $2-$3');

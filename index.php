@@ -1,6 +1,10 @@
 <?php
 require 'config.php';
 if (usuario_atual($pdo)) exigir_login($pdo); // mantém a troca de senha obrigatória
+<<<<<<< HEAD
+=======
+else redirecionar('login.php');
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 topo_html('Início', 'public');
 cabecalho_publico();
 $slots = function ($n, $classe, $rotulo) { $o = '<div class="grid">'; for ($i = 0; $i < $n; $i++) $o .= '<div class="' . $classe . '">' . $rotulo . '</div>'; return $o . '</div>'; };

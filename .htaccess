@@ -1,0 +1,5 @@
+Options -Indexes
+DirectoryIndex login.php
+<FilesMatch "(\.(sql|md|txt|zip|bak|log)$|^(config|seguranca|totp|criar_admin|adm_lib|info)\.php$)">
+Require all denied
+</FilesMatch>

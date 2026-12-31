@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8e3"/><stop offset="1" stop-color="#e9f7e4"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#c)"/>
+  <circle cx="1300" cy="170" r="70" fill="#ffe28a"/>
+  <path d="M0 620 Q300 480 600 600 T1200 570 T1600 600 V900 H0Z" fill="#3f8f4f"/>
+  <path d="M0 720 Q400 620 800 720 T1600 700 V900 H0Z" fill="#2c6e3a"/>
+  <g fill="#1d4d2a"><path d="M200 700 l60 -170 l60 170z"/><path d="M270 700 l50 -140 l50 140z"/><path d="M1250 710 l70 -200 l70 200z"/></g>
+  <path d="M760 720 l90 -150 l90 150z" fill="#e8743b"/><path d="M850 720 l-30 0 l30 -90 l30 90z" fill="#7a2f10"/>
+  <text x="800" y="360" text-anchor="middle" font-family="Arial,sans-serif" font-size="110" font-weight="700" fill="#14532d" opacity=".85">CAMPING CLUB</text>
+  <text x="800" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#14532d" opacity=".8">Imagem provisória - coloque sua foto em assets/campclub.jpg</text>
+</svg>

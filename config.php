@@ -1,12 +1,20 @@
 <?php
 // Campclub v0.0.3 - conexão, sessão, segurança, layout e funções comuns
+<<<<<<< HEAD
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
+=======
+require __DIR__ . '/seguranca.php';
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 
 // Padrão do XAMPP: root sem senha. (As variáveis CC_DB_* só servem para testes automáticos.)
 $cfg = [
     'host' => getenv('CC_DB_HOST') ?: 'localhost',
+<<<<<<< HEAD
     'db'   => getenv('CC_DB_NAME') ?: 'campclub003',
+=======
+    'db'   => getenv('CC_DB_NAME') ?: 'campclub007',
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
     'user' => getenv('CC_DB_USER') ?: 'root',
     'pass' => getenv('CC_DB_PASS') !== false ? getenv('CC_DB_PASS') : '',
 ];
@@ -87,7 +95,11 @@ function usuario_atual($pdo) {
 function exigir_login($pdo) {
     $u = usuario_atual($pdo);
     if (!$u) redirecionar('login.php');
+<<<<<<< HEAD
     if ($u['trocar_senha'] && !in_array(basename($_SERVER['SCRIPT_NAME']), ['trocar_senha.php', 'logout.php'], true)) {
+=======
+    if ($u['trocar_senha'] && !in_array(basename($_SERVER['SCRIPT_NAME']), ['trocar_senha.php', '2fa.php', 'logout.php'], true)) {
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
         redirecionar('trocar_senha.php');
     }
     return $u;
@@ -110,8 +122,13 @@ function pode_alto_escalao($u) {
 /* ---------- layout global ---------- */
 function topo_html($titulo, $classe = '') {
     echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+<<<<<<< HEAD
        . '<title>' . h($titulo) . ' - CAMPING CLUBE</title><script>(function(){var t;try{t=localStorage.getItem("cc-tema")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})()</script>'
        . '<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/css/portal.css"></head><body class="' . h($classe . ' p-' . basename($_SERVER['SCRIPT_NAME'], '.php')) . '"><div id="load"></div>';
+=======
+       . '<title>' . h($titulo) . ' - CAMPING CLUBE</title><script nonce="' . NONCE . '">(function(){var t;try{t=localStorage.getItem("cc-tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>'
+       . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/css/portal.css"></head><body class="' . h($classe . ' p-' . basename($_SERVER['SCRIPT_NAME'], '.php')) . '"><div id="load"></div>';
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 }
 function botao_tema() { return '<button type="button" id="tema" class="icon-btn" aria-label="Alternar modo claro e escuro">&#9680;</button>'; }
 function marca() { return '<a class="brand" href="index.php"><span class="logo" aria-hidden="true">CC</span>CAMPING CLUBE</a>'; }
@@ -142,6 +159,7 @@ function mapa() {
 function menu_lateral($u) {
     $g = [];
     if ($u['perfil'] === 'adm') {
+<<<<<<< HEAD
         $g['Visão geral'] = [['home.php', '&#9638;', 'Dashboard']];
         $g['Gestão'] = [['adm.php?aba=pendentes', '&#10003;', 'Aprovações'], ['adm.php?aba=associados', '&#9733;', 'Associados'], ['adm.php?aba=moradores', '&#9786;', 'Moradores'], ['adm.php?aba=comerciantes', '&#9635;', 'Comércio']];
         $g['Conteúdo'] = [['home.php#anuncios', '&#9873;', 'Anúncios']];
@@ -158,6 +176,25 @@ function menu_lateral($u) {
     }
     $g['Sistema'][] = ['index.php', '&#8962;', 'Página inicial'];
     $g['Sistema'][] = ['logout.php', '&#8617;', 'Sair'];
+=======
+        $g['Visão geral'] = [['home.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', 'Dashboard']];
+        $g['Gestão'] = [['adm.php?aba=pendentes', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>', 'Aprovações'], ['adm.php?aba=associados', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/></svg>', 'Associados'], ['adm.php?aba=moradores', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg>', 'Moradores'], ['adm.php?aba=comerciantes', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v10H4zM3 10l2-6h14l2 6"/></svg>', 'Comércio']];
+        $g['Conteúdo'] = [['home.php#anuncios', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>', 'Anúncios']];
+        $g['Sistema'] = [['trocar_senha.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg>', 'Minha conta']];
+    } else {
+        $it = [];
+        if ($u['status'] === 'aceito') { $it[] = ['home.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', 'Início']; $it[] = ['associado.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/></svg>', 'Associado']; }
+        if (pode_alto_escalao($u)) $it[] = ['associacao.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>', 'Área da Associação'];
+        $it[] = ['meus_dados.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg>', 'Meus dados'];
+        $it[] = ['meus_documentos.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>', 'Meus documentos'];
+        if ($u['perfil'] === 'comerciante') $it[] = ['comercio.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v10H4zM3 10l2-6h14l2 6"/></svg>', 'Meu comércio'];
+        $g['Minha área'] = $it;
+        $g['Sistema'] = [['trocar_senha.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg>', 'Minha conta']];
+    }
+    $g['Sistema'][] = ['2fa.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg>', 'Verificação em duas etapas'];
+    $g['Sistema'][] = ['index.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>', 'Página inicial'];
+    $g['Sistema'][] = ['logout.php', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-5 5 5 5M4 12h11a5 5 0 015 5"/></svg>', 'Sair'];
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
     $pag = basename($_SERVER['SCRIPT_NAME']);
     if ($pag === 'adm.php') $pag .= '?aba=' . ($_GET['aba'] ?? 'pendentes');
     echo '<nav class="sidebar" aria-label="Menu principal">' . marca();
@@ -185,7 +222,11 @@ function cabecalho($titulo, $u = null, $largo = false, $home = false) {
     }
 }
 function rodape_html() {
+<<<<<<< HEAD
     echo '<footer>' . marca() . '<div>Águas Lindas de Goiás, GO</div><div><a href="index.php">Início</a><a href="contatos.php">Contatos</a><a href="index.php#localizacao">Localização</a></div><div>Redes sociais: em breve</div><div>Ricardo@lexandreFA — Software Engineer</div></footer><script src="assets/js/app.js"></script></body></html>';
+=======
+    echo '<footer>' . marca() . '<div>Águas Lindas de Goiás, GO</div><div><a href="index.php">Início</a><a href="contatos.php">Contatos</a><a href="index.php#localizacao">Localização</a></div><div>Redes sociais: em breve</div><div>@ricardinnh_o<br>Ricardo@lexandreFA - Software Engineer</div></footer><script src="assets/js/app.js"></script></body></html>';
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
 }
 function rodape() { echo '</div></main>'; rodape_html(); }
 
@@ -265,7 +306,11 @@ function form_censo($c = []) {
        . '<div id="boxCasas" class="hidden"><label>Quantas casas no terreno?</label>'
        . '<input type="number" name="qtd_casas" min="2" max="20" value="' . $casas . '"></div>'
        . '<label>Quantas pessoas moram com você? (contando com você)</label><input type="number" name="qtd_pessoas" min="1" max="50" required value="' . h($c['qtd_pessoas'] ?? '') . '">'
+<<<<<<< HEAD
        . '<script>(function(){var t=document.getElementById("tipoMor"),f=document.getElementById("maisFlag"),b=document.getElementById("btnMais"),x=document.getElementById("boxCasas");'
+=======
+       . '<script nonce="' . NONCE . '">(function(){var t=document.getElementById("tipoMor"),f=document.getElementById("maisFlag"),b=document.getElementById("btnMais"),x=document.getElementById("boxCasas");'
+>>>>>>> 530b0f4 (Atualização completa do CampClub)
        . 'function ui(){var casa=t.value==="casa";b.style.display=casa?"inline-block":"none";if(!casa)f.value="0";var on=f.value==="1";'
        . 'x.classList.toggle("hidden",!on);b.classList.toggle("ativo",on);b.textContent=on?"Casas no terreno +1 (ativado)":"Casas no terreno +1";}'
        . 't.addEventListener("change",ui);b.addEventListener("click",function(){f.value=f.value==="1"?"0":"1";ui();});ui();})();</script>';

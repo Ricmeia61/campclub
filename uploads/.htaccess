@@ -1,0 +1,2 @@
+# bloqueia acesso direto; os arquivos só saem pelo download.php (com checagem de permissão)
+Require all denied
